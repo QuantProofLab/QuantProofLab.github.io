@@ -1,8 +1,18 @@
 {
-  "updated_at": "2026-12-16 15:20:01 +08:00",
+  "updated_at": "2026-12-16 20:13:51 +08:00",
   "strategy_codename": "Alpha-S1 Quant (v2.4)",
   "live_start_date": "2026-12-16",
-  "live_days": 0,
-  "live_nav_history": [],
+  "live_days": 1,
+  "settled_nav_days": 0,
+  "live_nav_history": [
+    {
+      "date": "2026-12-15",
+      "nav": 1.0,
+      "bench_nav": 1.0,
+      "excess_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "is_baseline": true
+    }
+  ],
   "proof_count": 1
 }
