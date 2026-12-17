@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="assets/avatar_240x240.png" />
 <title>Alpha-S1 Quant (v2.4) · 公开实盘净值与密码学审计存证</title>
 <style>
   :root {
@@ -51,8 +52,10 @@
     margin-bottom: 18px;
   }
   .kpi-label { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
-  .kpi-val { font-size: 26px; font-weight: 700; }
-  .kpi-sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .kpi-val { font-size: 23px; font-weight: 700; white-space: nowrap; }
+  .kpi-sub { color: var(--muted); font-size: 12px; margin-top: 5px; }
+  .brand-row { display: flex; align-items: center; gap: 14px; }
+  .brand-avatar { width: 52px; height: 52px; border-radius: 12px; border: 1px solid rgba(56,189,248,0.35); flex-shrink: 0; }
   .pos { color: var(--accent); }
   .neg { color: var(--danger); }
   .cyan { color: var(--accent2); }
@@ -78,13 +81,16 @@
 <body>
 <div class="wrap">
   <div class="topbar">
-    <div>
-      <span class="badge"><span class="dot"></span>LIVE TRACKING SINCE 2026-12-16 · ZERO-KNOWLEDGE PROOF</span>
-      <h1>Alpha-S1 Quant (v2.4)</h1>
-      <p class="sub">A股全市场低换手量化股票多头策略 · 500万高流机构档 · 实盘密码学验真 · 业绩比较基准：中证1000 (000852.SH)</p>
+    <div class="brand-row">
+      <img class="brand-avatar" src="assets/avatar_240x240.png" alt="QuantProofLab" />
+      <div>
+        <span class="badge"><span class="dot"></span>LIVE TRACKING SINCE 2026-12-16 · ZERO-KNOWLEDGE PROOF</span>
+        <h1>Alpha-S1 Quant (v2.4)</h1>
+        <p class="sub">A股全市场低换手量化股票多头策略 · 500万高流机构档 · 实盘密码学验真 · 业绩比较基准：中证1000 (000852.SH)</p>
+      </div>
     </div>
     <div class="meta-right mono">
-      <div>最后自动同步：2026-12-17 21:43:15 +08:00</div>
+      <div>最后自动同步：2026-12-18 00:16:24 +08:00</div>
       <div>反过拟合/零未来函数审计：23 / 23 PASS</div>
       <div>披露口径：100% 脱敏单位净值（无个股/无本金泄露）</div>
     </div>
@@ -129,13 +135,13 @@
   <div class="grid-4">
     <div class="card" style="margin:0;">
       <div class="kpi-label">500万高流机构档年化收益</div>
-      <div class="kpi-val mono pos">+67.07% / +70.37%</div>
-      <div class="kpi-sub mono">9年98.29x · 500万标准档 +66.11%</div>
+      <div class="kpi-val mono pos">+67.07%</div>
+      <div class="kpi-sub mono">252日 +70.37% · 9年 98.29x</div>
     </div>
     <div class="card" style="margin:0;">
-      <div class="kpi-label">500万高流档 夏普 / 卡玛 / IR</div>
-      <div class="kpi-val mono cyan">2.37 / 2.17 / 2.79</div>
-      <div class="kpi-sub mono">索提诺 3.575 · 波动率仅 28.62%</div>
+      <div class="kpi-label">500万高流档 夏普 / IR</div>
+      <div class="kpi-val mono cyan">2.37 / 2.79</div>
+      <div class="kpi-sub mono">卡玛 2.17 · 波动率 28.62%</div>
     </div>
     <div class="card" style="margin:0;">
       <div class="kpi-label">500万高流档全周期最大回撤</div>
@@ -152,11 +158,11 @@
   <!-- 9年净值曲线与回撤图 -->
   <div class="grid-2" style="margin-top: 18px;">
     <div class="card" style="margin:0;">
-      <h2><span>二、9年 500 万机构规模实测净值曲线（对数坐标）</span><span class="pill">500万高流档 vs 500万标准档</span></h2>
+      <h2><span>二、9年 500万机构档净值曲线（对数）</span><span class="pill">高流档 vs 标准档</span></h2>
       <canvas id="btNavChart"></canvas>
     </div>
     <div class="card" style="margin:0;">
-      <h2><span>三、500万高流机构档 9年动态回撤曲线</span><span class="pill">极值 -32.43%</span></h2>
+      <h2><span>三、500万高流档 9年动态回撤曲线</span><span class="pill">极值 -32.43%</span></h2>
       <canvas id="btDdChart"></canvas>
     </div>
   </div>
@@ -255,7 +261,8 @@ function drawLineChart(id, seriesList, opts = {}) {
   let maxV = Math.max(...vals);
   if (Math.abs(maxV - minV) < 1e-6) { minV -= 0.05; maxV += 0.05; }
   const margin = (maxV - minV) * 0.08;
-  minV -= margin; maxV += margin;
+  minV -= margin;
+  maxV = opts.maxZero ? 0 : (maxV + margin);
 
   // grid
   ctx.strokeStyle = '#1f293d';
@@ -290,12 +297,14 @@ function drawLineChart(id, seriesList, opts = {}) {
     });
     ctx.stroke();
 
-    if (dates.length === 1) {
-      const tv = opts.log ? Math.log10(Math.max(s.values[0], 0.05)) : s.values[0];
-      const x = pad.l + cw / 2;
-      const y = pad.t + (1 - (tv - minV) / (maxV - minV)) * ch;
+    if (dates.length <= 30 && opts.showPoints) {
       ctx.fillStyle = s.color;
-      ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+      s.values.forEach((v, i) => {
+        const tv = opts.log ? Math.log10(Math.max(v, 0.05)) : v;
+        const x = dates.length === 1 ? pad.l + cw / 2 : pad.l + (i / (dates.length - 1)) * cw;
+        const y = pad.t + (1 - (tv - minV) / (maxV - minV)) * ch;
+        ctx.beginPath(); ctx.arc(x, y, dates.length === 1 ? 5 : 3.5, 0, Math.PI * 2); ctx.fill();
+      });
     }
   }
 
@@ -314,7 +323,7 @@ function drawLineChart(id, seriesList, opts = {}) {
 drawLineChart('liveChart', [
   { name: '实盘策略单位净值', color: '#10b981', width: 2.5, dates: DATA.live.map(x => x.date), values: DATA.live.map(x => x.nav) },
   { name: '中证1000基准净值', color: '#64748b', width: 1.6, dates: DATA.live.map(x => x.date), values: DATA.live.map(x => x.bench_nav) }
-]);
+], { showPoints: true });
 
 // Render 9Y Log NAV Chart (5M High-Liquidity + 5M Standard + Benchmark)
 const btNavSeries = [];
@@ -331,7 +340,7 @@ drawLineChart('btNavChart', btNavSeries, { log: true });
 const ddSrc = (DATA.bt5m && DATA.bt5m.length) ? DATA.bt5m : DATA.bt;
 drawLineChart('btDdChart', [
   { name: '500万高流档动态回撤 (%)', color: '#f43f5e', width: 1.6, dates: ddSrc.map(x => x.date), values: ddSrc.map(x => x.dd) }
-], { suffix: '%' });
+], { suffix: '%', maxZero: true });
 
 // Render Yearly Table
 const yBody = document.querySelector('#yearlyTable tbody');
