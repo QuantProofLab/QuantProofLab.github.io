@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-18",
+    "committed_at": "2026-12-18 09:20:01 +08:00",
+    "phase": "PRE_MARKET_LOCK",
+    "sha256": "2da3ec06611098468b5ae262bf8f92dc2f2dbb35d57a8f234cde6fb2cfda6516",
+    "regime_tag": "AUTO_STRATEGY_S1_V24"
+  },
+  {
     "date": "2026-12-17",
     "committed_at": "2026-12-17 09:20:01 +08:00",
     "phase": "PRE_MARKET_LOCK",
