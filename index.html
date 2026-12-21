@@ -12,9 +12,11 @@
     --border: #1f293d;
     --text: #e6edf7;
     --muted: #8b9bb4;
-    --accent: #10b981;
+    --up: #f87171;
+    --up-strong: #ef4444;
+    --down: #34d399;
+    --down-strong: #10b981;
     --accent2: #38bdf8;
-    --danger: #f43f5e;
     --warn: #f59e0b;
   }
   * { box-sizing: border-box; }
@@ -31,11 +33,11 @@
   }
   .badge {
     display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(16,185,129,0.12); color: var(--accent);
-    border: 1px solid rgba(16,185,129,0.35); border-radius: 999px;
+    background: rgba(56,189,248,0.12); color: var(--accent2);
+    border: 1px solid rgba(56,189,248,0.35); border-radius: 999px;
     padding: 4px 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.4px;
   }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 8px var(--accent2); }
   h1 { margin: 10px 0 6px; font-size: 26px; font-weight: 700; letter-spacing: -0.3px; }
   .sub { color: var(--muted); font-size: 14px; margin: 0; }
   .meta-right { text-align: right; color: var(--muted); font-size: 12px; }
@@ -56,19 +58,20 @@
   .kpi-sub { color: var(--muted); font-size: 12px; margin-top: 5px; }
   .brand-row { display: flex; align-items: center; gap: 14px; }
   .brand-avatar { width: 52px; height: 52px; border-radius: 12px; border: 1px solid rgba(56,189,248,0.35); flex-shrink: 0; }
-  .pos { color: var(--accent); }
-  .neg { color: var(--danger); }
+  .pos { color: var(--up); }
+  .neg { color: var(--down); }
   .cyan { color: var(--accent2); }
-  h2 { font-size: 17px; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; }
+  .gold { color: var(--warn); }
+  h2 { font-size: 17px; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .pill { font-size: 11px; color: var(--muted); border: 1px solid var(--border); padding: 2px 9px; border-radius: 999px; }
-  canvas { width: 100%; height: 290px; display: block; }
+  canvas { width: 100%; height: 280px; display: block; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th, td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--border); }
   th:first-child, td:first-child { text-align: left; }
   th { color: var(--muted); font-weight: 500; font-size: 12px; }
   .gate {
-    background: linear-gradient(135deg, rgba(16,185,129,0.09), rgba(56,189,248,0.07));
-    border: 1px solid rgba(56,189,248,0.3); border-radius: 14px; padding: 22px 24px;
+    background: linear-gradient(135deg, rgba(239,68,68,0.07), rgba(56,189,248,0.08));
+    border: 1px solid rgba(56,189,248,0.32); border-radius: 14px; padding: 22px 24px;
   }
   .gate ul { margin: 10px 0 14px; padding-left: 20px; color: #cbd5e1; font-size: 13.5px; }
   .contact-box {
@@ -90,32 +93,32 @@
       </div>
     </div>
     <div class="meta-right mono">
-      <div>最后自动同步：2026-12-21 09:20:01 +08:00</div>
-      <div>反过拟合/零未来函数审计：23 / 23 PASS</div>
-      <div>披露口径：100% 脱敏单位净值（无个股/无本金泄露）</div>
+      <div>最后自动同步：2026-12-21 12:25:04 +08:00</div>
+      <div>策略审计标准：23 / 23 零前视偏差核验通过</div>
+      <div>净值披露口径：1.0000 归一化标准净值（日频自动结算 · 红涨绿跌）</div>
     </div>
   </div>
 
   <div class="compliance-bar">
-    <strong>合规与风险声明：</strong>本页面仅为个人量化工程研究日志与实盘单位净值技术存证，<strong>不构成任何证券投资建议、不荐股、不公开募资、不提供个人代客理财、不承诺任何收益</strong>。历史回测数据基于券商真实费率与滑点测算，过往业绩不代表未来表现，权益策略存在显著波动与阶段性回撤风险（500万高流机构档历史最大回撤 -32.43%）。
+    <strong>风险与合规提示：</strong>本页面展示量化股票多头策略之历史测算与实盘单位净值存证数据，仅面向专业机构投资者及行业投研人士交流参考，<strong>不构成任何证券投资建议、公开募集要约或固定收益承诺</strong>。历史测算基于券商端真实费率与滑点口径，过往业绩不代表未来表现，权益策略存在显著波动与阶段性回撤风险（500万高流机构档全周期最大回撤 -32.43%）。
   </div>
 
   <!-- 实时实盘追踪区 -->
   <div class="card">
     <h2>
-      <span>一、实盘实时追踪（Day 1 起公开存证 · 单位净值归一化）</span>
+      <span>一、实盘净值与动态回撤实时追踪（每个交易日 09:20 / 15:20 自动同步）</span>
       <span class="pill mono">已运行 4 日 · 已结算净值 3 日 · 最新节点 2026-12-18</span>
     </h2>
-    <div class="grid-4" style="margin-bottom: 12px;">
+    <div class="grid-4" style="margin-bottom: 14px;">
       <div class="card" style="margin:0; background:#0e1420;">
         <div class="kpi-label">实盘单位净值 (初始 1.0000)</div>
         <div class="kpi-val mono neg">0.9745</div>
-        <div class="kpi-sub mono">累计实盘收益：-2.55%</div>
+        <div class="kpi-sub mono neg">累计实盘收益：-2.55%</div>
       </div>
       <div class="card" style="margin:0; background:#0e1420;">
         <div class="kpi-label">同期中证1000 净值</div>
-        <div class="kpi-val mono">0.9894</div>
-        <div class="kpi-sub mono">同期基准收益：-1.06%</div>
+        <div class="kpi-val mono neg">0.9894</div>
+        <div class="kpi-sub mono neg">同期基准收益：-1.06%</div>
       </div>
       <div class="card" style="margin:0; background:#0e1420;">
         <div class="kpi-label">实盘累计超额收益 (Alpha)</div>
@@ -124,14 +127,23 @@
       </div>
       <div class="card" style="margin:0; background:#0e1420;">
         <div class="kpi-label">实盘当前动态回撤</div>
-        <div class="kpi-val mono cyan">-2.55%</div>
-        <div class="kpi-sub">每日盘前由 QMT 自动写入 T-1 收盘结算净值</div>
+        <div class="kpi-val mono neg">-2.55%</div>
+        <div class="kpi-sub">每日盘前由券商端自动写入 T-1 收盘结算净值并同步更新曲线</div>
       </div>
     </div>
-    <canvas id="liveChart"></canvas>
+    <div class="grid-2" style="margin-bottom: 0;">
+      <div class="card" style="margin:0; background:#0e1420;">
+        <h2 style="font-size:14px;"><span>实盘单位净值曲线（红线策略 vs 基准）</span><span class="pill mono">交易日自动日更</span></h2>
+        <canvas id="liveChart"></canvas>
+      </div>
+      <div class="card" style="margin:0; background:#0e1420;">
+        <h2 style="font-size:14px;"><span>实盘动态回撤曲线（绿线回撤）</span><span class="pill mono">实盘极值 -2.55%</span></h2>
+        <canvas id="liveDdChart"></canvas>
+      </div>
+    </div>
   </div>
 
-  <!-- 9年券商端500万规模真实回测核心KPI（纯黑盒绩效披露） -->
+  <!-- 9年券商端500万规模真实回测核心KPI -->
   <div class="grid-4">
     <div class="card" style="margin:0;">
       <div class="kpi-label">500万高流机构档年化收益</div>
@@ -146,7 +158,7 @@
     <div class="card" style="margin:0;">
       <div class="kpi-label">500万高流档全周期最大回撤</div>
       <div class="kpi-val mono neg">-32.43%</div>
-      <div class="kpi-sub mono">真实含退市股 · 零事后美化补丁</div>
+      <div class="kpi-sub mono">含历史退市合约 · 原始策略净值呈现</div>
     </div>
     <div class="card" style="margin:0;">
       <div class="kpi-label">连续正超额年份 (vs 中证1000)</div>
@@ -155,14 +167,14 @@
     </div>
   </div>
 
-  <!-- 9年净值曲线与回撤图 -->
+  <!-- 9年历史净值曲线与回撤图 -->
   <div class="grid-2" style="margin-top: 18px;">
     <div class="card" style="margin:0;">
-      <h2><span>二、9年 500万机构档净值曲线（对数）</span><span class="pill">高流档 vs 标准档</span></h2>
+      <h2><span>二、9年 500万机构档历史净值曲线（对数）</span><span class="pill">实盘前封存样本 2018–2026.12</span></h2>
       <canvas id="btNavChart"></canvas>
     </div>
     <div class="card" style="margin:0;">
-      <h2><span>三、500万高流档 9年动态回撤曲线</span><span class="pill">极值 -32.43%</span></h2>
+      <h2><span>三、500万高流档 9年历史动态回撤曲线</span><span class="pill">全周期极值 -32.43%</span></h2>
       <canvas id="btDdChart"></canvas>
     </div>
   </div>
@@ -170,7 +182,7 @@
   <!-- 分年度业绩表 -->
   <div class="card" style="margin-top: 18px;">
     <h2>
-      <span>四、分年度真实绩效明细（500万机构规模不复权实测 · 含退市股）</span>
+      <span>四、分年度历史绩效明细（500万机构规模不复权实测 · 含退市合约）</span>
       <span class="pill">严格零未来函数 · 9/9年全正超额</span>
     </h2>
     <div style="overflow-x:auto;">
@@ -188,11 +200,11 @@
   <!-- 零知识密码学存证账本 -->
   <div class="card">
     <h2>
-      <span>五、每日盘前信号 SHA-256 零知识存证账本（防篡改铁证）</span>
-      <span class="pill mono">共 4 条链式/Git时间戳存证</span>
+      <span>五、每日盘前信号 SHA-256 密码学存证账本（独立可复算审计）</span>
+      <span class="pill mono">共 4 条公开时间戳存证</span>
     </h2>
     <p class="sub" style="margin-bottom:12px;">
-      工作机制：每日盘前对当日策略信号明文加 256-bit 随机盐计算 <code>SHA-256</code> 并公开提交至 Git 仓库（绝不泄露个股代码与源码）。持牌机构或研究合作方在尽调阶段可获取对应区间明文与盐值，通过本地脚本逐日验算，数学级证明<strong>100% 实盘实时发生、绝无事后挑账本或P图造假</strong>。
+      审计机制：每日开盘前，系统自动对当日策略信号明文拼接 256-bit 随机盐计算 <code>SHA-256</code> 承诺哈希并提交至公开仓库留痕。持牌机构及合作方在尽调阶段可随机指定历史交易日，通过标准哈希复算脚本独立核验，从数学层面确认实盘记录的<strong>实时性、连续性与不可篡改性</strong>。
     </p>
     <div style="overflow-x:auto;">
       <table class="mono" id="ledgerTable">
@@ -204,22 +216,22 @@
     </div>
   </div>
 
-  <!-- 反向筛选机构合作入口 -->
+  <!-- 机构尽调与合作对接 -->
   <div class="gate">
-    <h2 style="margin-bottom:8px;"><span>六、机构尽调与策略合作交流（支持 200万首期观察仓 → 500万阶梯扩容）</span><span class="pill">纯黑盒策略 · 以实盘净值与归因验真</span></h2>
+    <h2 style="margin-bottom:8px;"><span>六、机构尽调与合作对接（支持 200万首期观察仓 → 500万主力扩容）</span><span class="pill">面向券商 PB · 持牌私募 · FOF · 单一家办</span></h2>
     <p style="margin:0; font-size:13.5px; color:#cbd5e1;">
-      本策略为纯黑盒低换手量化股票多头策略，已完成 23 项零未来函数与 PIT 合规风控法医级审计，并完成 <strong>500 万高流动性机构档 9 年全周期实测</strong>；合作支持先以 <strong>200 万–300 万首期观察仓</strong> 启动，达标后自动扩容至 500 万+。
+      Alpha-S1 Quant (v2.4) 为 A 股全市场低换手量化股票多头策略，已完成 23 项零前视偏差与 PIT 合规风控审计及 <strong>500 万高流机构档 / 2,500 万扩容档 9 年全周期实测</strong>。合作支持 <strong>200 万–300 万首期实盘观察仓</strong> 快速验证，达标后平滑扩容至 500 万主力恒定水位。
     </p>
     <ul>
-      <li><strong>不接待</strong>：任何个人散户荐股咨询、违规个人代客理财、无牌场外配资、违规固定回报诉求。</li>
-      <li><strong>仅开放对接</strong>：持牌量化私募（外部 PM / 自营子仓合作）、券商 PB 机构部、FOF 及单一家族办公室。</li>
-      <li><strong>核心知识产权保护</strong>：绝不外发源码或离线二进制回测模块；尽调以真实券商实盘记录、历史盘前 SHA-256 哈希解密验真及实盘偏差归因报告为准，正式实盘采用信号隔离输出或核心 PM 隔离部署。</li>
+      <li><strong>合作机构范围</strong>：持牌量化私募（外部 PM / 自营子仓合作）、券商 PB 机构业务部、FOF 及单一家族办公室。</li>
+      <li><strong>标准化尽调支持</strong>：提供券商实盘净值记录、历史盘前 SHA-256 哈希随机抽检复算及实盘与回测归因偏差分析报告。</li>
+      <li><strong>合规部署方案</strong>：支持券商 PB 托管席位或隔离信号接口接入，兼顾资金托管安全、交易执行效率与策略知识产权规范。</li>
     </ul>
-    <div class="contact-box mono">机构尽调与合规合作邮箱：iix.studio.lab@gmail.com</div>
+    <div class="contact-box mono">机构尽调与合作联系邮箱：iix.studio.lab@gmail.com</div>
   </div>
 
   <div class="foot mono">
-    Generated automatically by Project Magnet-5M (zk_live_proof.py) · Strictly desensitized · Zero ticker disclosure
+    QuantProofLab · Alpha-S1 Institutional Live Verification &amp; Cryptographic Audit · A股红涨绿跌标准口径
   </div>
 </div>
 
@@ -284,26 +296,38 @@ function drawLineChart(id, seriesList, opts = {}) {
     ctx.fillText(dates[idx], Math.min(Math.max(x - 32, pad.l), w - 76), h - 8);
   }
 
-  // lines
+  // lines (+ optional area fill to zero for drawdown charts)
   for (const s of seriesList) {
-    ctx.strokeStyle = s.color;
-    ctx.lineWidth = s.width || 2;
-    ctx.beginPath();
-    s.values.forEach((v, i) => {
+    const pts = s.values.map((v, i) => {
       const tv = opts.log ? Math.log10(Math.max(v, 0.05)) : v;
       const x = dates.length === 1 ? pad.l + cw / 2 : pad.l + (i / (dates.length - 1)) * cw;
       const y = pad.t + (1 - (tv - minV) / (maxV - minV)) * ch;
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      return { x, y };
+    });
+
+    if (opts.fillColor && pts.length > 1) {
+      const zeroY = pad.t + (1 - (0 - minV) / (maxV - minV)) * ch;
+      ctx.fillStyle = opts.fillColor;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, zeroY);
+      pts.forEach(p => ctx.lineTo(p.x, p.y));
+      ctx.lineTo(pts[pts.length - 1].x, zeroY);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.width || 2;
+    ctx.beginPath();
+    pts.forEach((p, i) => {
+      if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
     });
     ctx.stroke();
 
     if (dates.length <= 30 && opts.showPoints) {
       ctx.fillStyle = s.color;
-      s.values.forEach((v, i) => {
-        const tv = opts.log ? Math.log10(Math.max(v, 0.05)) : v;
-        const x = dates.length === 1 ? pad.l + cw / 2 : pad.l + (i / (dates.length - 1)) * cw;
-        const y = pad.t + (1 - (tv - minV) / (maxV - minV)) * ch;
-        ctx.beginPath(); ctx.arc(x, y, dates.length === 1 ? 5 : 3.5, 0, Math.PI * 2); ctx.fill();
+      pts.forEach(p => {
+        ctx.beginPath(); ctx.arc(p.x, p.y, dates.length === 1 ? 5 : 3.5, 0, Math.PI * 2); ctx.fill();
       });
     }
   }
@@ -319,28 +343,33 @@ function drawLineChart(id, seriesList, opts = {}) {
   }
 }
 
-// Render Live Chart
+// Render Live NAV Chart (A股习惯：策略红线，基准银灰)
 drawLineChart('liveChart', [
-  { name: '实盘策略单位净值', color: '#10b981', width: 2.5, dates: DATA.live.map(x => x.date), values: DATA.live.map(x => x.nav) },
-  { name: '中证1000基准净值', color: '#64748b', width: 1.6, dates: DATA.live.map(x => x.date), values: DATA.live.map(x => x.bench_nav) }
+  { name: '实盘策略单位净值', color: '#ef4444', width: 2.5, dates: DATA.live.map(x => x.date), values: DATA.live.map(x => x.nav) },
+  { name: '中证1000基准净值', color: '#94a3b8', width: 1.6, dates: DATA.live.map(x => x.date), values: DATA.live.map(x => x.bench_nav) }
 ], { showPoints: true });
 
-// Render 9Y Log NAV Chart (5M High-Liquidity + 5M Standard + Benchmark)
+// Render Live Drawdown Chart (A股习惯：回撤绿色曲线与填充)
+drawLineChart('liveDdChart', [
+  { name: '实盘动态回撤 (%)', color: '#10b981', width: 2.2, dates: DATA.live.map(x => x.date), values: DATA.live.map(x => x.drawdown_pct) }
+], { suffix: '%', maxZero: true, showPoints: true, fillColor: 'rgba(16,185,129,0.16)' });
+
+// Render 9Y Log NAV Chart (5M High-Liquidity Red + 5M Standard Gold + Benchmark Gray)
 const btNavSeries = [];
 if (DATA.bt5m && DATA.bt5m.length) {
-  btNavSeries.push({ name: '500万高流机构档 (98.3x)', color: '#10b981', width: 2.5, dates: DATA.bt5m.map(x => x.date), values: DATA.bt5m.map(x => x.nav) });
+  btNavSeries.push({ name: '500万高流机构档 (98.3x)', color: '#ef4444', width: 2.5, dates: DATA.bt5m.map(x => x.date), values: DATA.bt5m.map(x => x.nav) });
 }
 if (DATA.bt && DATA.bt.length) {
-  btNavSeries.push({ name: '500万标准容量档 (93.4x)', color: '#38bdf8', width: 1.8, dates: DATA.bt.map(x => x.date), values: DATA.bt.map(x => x.nav) });
+  btNavSeries.push({ name: '500万标准容量档 (93.4x)', color: '#f59e0b', width: 1.8, dates: DATA.bt.map(x => x.date), values: DATA.bt.map(x => x.nav) });
   btNavSeries.push({ name: '中证1000基准', color: '#64748b', width: 1.4, dates: DATA.bt.map(x => x.date), values: DATA.bt.map(x => x.bench) });
 }
 drawLineChart('btNavChart', btNavSeries, { log: true });
 
-// Render Drawdown Chart (Prefer 5M High-Liquidity Institutional Tier)
+// Render 9Y Drawdown Chart (A股习惯：回撤绿色曲线与填充)
 const ddSrc = (DATA.bt5m && DATA.bt5m.length) ? DATA.bt5m : DATA.bt;
 drawLineChart('btDdChart', [
-  { name: '500万高流档动态回撤 (%)', color: '#f43f5e', width: 1.6, dates: ddSrc.map(x => x.date), values: ddSrc.map(x => x.dd) }
-], { suffix: '%', maxZero: true });
+  { name: '500万高流档动态回撤 (%)', color: '#10b981', width: 1.6, dates: ddSrc.map(x => x.date), values: ddSrc.map(x => x.dd) }
+], { suffix: '%', maxZero: true, fillColor: 'rgba(16,185,129,0.14)' });
 
 // Render Yearly Table
 const yBody = document.querySelector('#yearlyTable tbody');
